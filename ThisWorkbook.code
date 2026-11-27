@@ -1,0 +1,13 @@
+Option Explicit
+
+' GCV Loader: open the installed GCV add-ins when the first workbook is opened
+' or created (see GcvLoader.StartWhenReady). Saving records the loader's
+' identity for its release (GcvAddin.OnAddinSave).
+
+Private Sub Workbook_Open()
+    GcvLoader.StartWhenReady
+End Sub
+
+Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
+    GcvAddin.OnAddinSave
+End Sub
